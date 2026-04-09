@@ -112,7 +112,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          artifact_name="zeckit-e2e-logs-${{ github.run_number }}"
+          artifact_name="zeckit-e2e-logs-drill-send-overflow-zaino-${{ github.run_number }}"
           download_dir="/tmp/drill-overflow-artifacts"
 
           echo "Downloading artifact: $artifact_name"
@@ -191,7 +191,7 @@ jobs:
           backend:                 lwd
           image_prefix:            'ghcr.io/intellidean/zeckit'
           allow_build:             'false'
-          startup_timeout_minutes: '20'
+          startup_timeout_minutes: '1'
           block_wait_seconds:      '75'
           send_amount:             '0.05'
           send_memo:               'Failure drill – startup timeout'
@@ -215,7 +215,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          artifact_name="zeckit-e2e-logs-${{ github.run_number }}"
+          artifact_name="zeckit-e2e-logs-drill-startup-timeout-lwd-${{ github.run_number }}"
           download_dir="/tmp/drill-startup-artifacts"
 
           echo "Downloading artifact: $artifact_name"

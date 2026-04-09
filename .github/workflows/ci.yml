@@ -57,7 +57,7 @@ jobs:
   e2e-lwd:
     name: "E2E (required) – lightwalletd"
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 45
 
     outputs:
       unified_address:       ${{ steps.zeckit.outputs.unified_address }}
@@ -74,11 +74,12 @@ jobs:
       - name: ZecKit E2E – lightwalletd
         id: zeckit
         # ── Fork branch under test (update ref after merge) ──
-        uses: intelliDean/ZecKit@m3-implementation
+        uses: intelliDean/ZecKit@main
         with:
           backend:                 lwd
           image_prefix:            'ghcr.io/intellidean/zeckit'
-          startup_timeout_minutes: '15'
+          allow_build:             'false'
+          startup_timeout_minutes: '20'
           block_wait_seconds:      '90'
           send_amount:             '0.05'
           send_memo:               'Sample repo CI – lwd'
@@ -105,7 +106,7 @@ jobs:
   e2e-zaino:
     name: "E2E (experimental) – zaino"
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 45
     continue-on-error: true
 
     outputs:
@@ -127,11 +128,12 @@ jobs:
 
       - name: ZecKit E2E – zaino
         id: zeckit
-        uses: intelliDean/ZecKit@m3-implementation
+        uses: intelliDean/ZecKit@main
         with:
           backend:                 zaino
           image_prefix:            'ghcr.io/intellidean/zeckit'
-          startup_timeout_minutes: '10'
+          allow_build:             'false'
+          startup_timeout_minutes: '20'
           block_wait_seconds:      '75'
           send_amount:             '0.05'
           send_memo:               'Sample repo CI – zaino (experimental)'

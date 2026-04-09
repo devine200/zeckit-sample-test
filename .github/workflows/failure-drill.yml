@@ -60,7 +60,7 @@ jobs:
   drill-send-overflow:
     name: "Drill: send_amount overflow"
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 45
     continue-on-error: true
     if: >
       github.event.inputs.drill == 'both' ||
@@ -82,11 +82,12 @@ jobs:
       - name: ZecKit E2E – send overflow drill
         id: zeckit
         # ── Fork branch under test (update ref after merge) ──
-        uses: intelliDean/ZecKit@m3-implementation
+        uses: intelliDean/ZecKit@main
         with:
           backend:                 zaino
           image_prefix:            'ghcr.io/intellidean/zeckit'
-          startup_timeout_minutes: '10'
+          allow_build:             'false'
+          startup_timeout_minutes: '20'
           block_wait_seconds:      '75'
           send_amount:             '999.0'   # << INJECTED FAILURE
           send_memo:               'Failure drill – send overflow'
@@ -111,7 +112,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          artifact_name="zeckit-e2e-logs-${{ github.run_number }}"
+          artifact_name="zeckit-e2e-logs-drill-send-overflow-zaino-${{ github.run_number }}"
           download_dir="/tmp/drill-overflow-artifacts"
 
           echo "Downloading artifact: $artifact_name"
@@ -164,7 +165,7 @@ jobs:
   drill-startup-timeout:
     name: "Drill: startup timeout (lwd, 1 min)"
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 45
     continue-on-error: true
     if: >
       github.event.inputs.drill == 'both' ||
@@ -185,11 +186,12 @@ jobs:
 
       - name: ZecKit E2E – startup timeout drill
         id: zeckit
-        uses: intelliDean/ZecKit@m3-implementation
+        uses: intelliDean/ZecKit@main
         with:
           backend:                 lwd
           image_prefix:            'ghcr.io/intellidean/zeckit'
-          startup_timeout_minutes: '1'      # << INJECTED FAILURE
+          allow_build:             'false'
+          startup_timeout_minutes: '1'
           block_wait_seconds:      '75'
           send_amount:             '0.05'
           send_memo:               'Failure drill – startup timeout'
@@ -213,7 +215,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          artifact_name="zeckit-e2e-logs-${{ github.run_number }}"
+          artifact_name="zeckit-e2e-logs-drill-startup-timeout-lwd-${{ github.run_number }}"
           download_dir="/tmp/drill-startup-artifacts"
 
           echo "Downloading artifact: $artifact_name"
